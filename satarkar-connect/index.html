@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>सातारकर कनेक्ट | Satarkar Connect</title>
-<meta name="claude:search" content="Homepage design preview for a Marathi community network website. Shows the motto as a large typographic hero, a network map of district talukas, values, group rules, a join form and footer. Violet and pink palette, bilingual Marathi and English. NGO website mock-up.">
+<meta name="claude:search" content="Homepage design preview for a Marathi community network website. Shows the logo, the motto as a large typographic hero, a network map of district talukas, values, group rules, a join form and footer. Navy, red, saffron and gold palette from the logo, bilingual Marathi and English. NGO website mock-up.">
 <meta name="color-scheme" content="light">
 <meta name="description" content="सातारकर कनेक्ट: जात – माणुसकी, धर्म – एकता, उद्देश – सातारकरांना जोडणे. Satarkar Connect is a community network that connects people from Satara district.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +13,17 @@
 <style>
 /* Design tokens. These map 1:1 to Elementor Global Colors / Global Fonts. */
 :root{
-  --ink:#1D1530;        /* Deccan night: headings, body */
-  --kaas:#4B2E8F;       /* Kaas plateau violet: primary */
-  --karvi:#C8336F;      /* Karvi bloom pink: action */
-  --sahyadri:#2E6A4E;   /* Sahyadri green: trust, success */
-  --mist:#F3F1F8;       /* plateau mist: section background */
+  /* Palette taken from the Satarkar Connect logo */
+  --ink:#10224A;        /* logo navy, deep: text and dark bands */
+  --kaas:#1F3C7A;       /* logo navy: primary */
+  --karvi:#C4161C;      /* logo red (wordmark): action */
+  --saffron:#EE7D0B;    /* logo orange figure */
+  --gold:#E3A21A;       /* logo gold ring and network dots */
+  --sahyadri:#3C8A36;   /* logo green (fort hill): trust, success */
+  --mist:#F4F6FB;       /* section background */
   --paper:#FFFFFF;
-  --line:#DAD4E8;
-  --muted:#5E5674;
+  --line:#D9DEEA;
+  --muted:#4F5B78;
   --serif:"Tiro Devanagari Marathi", Georgia, serif;
   --sans:"Anek Devanagari", system-ui, sans-serif;
   --wrap:1160px;
@@ -39,7 +42,7 @@ a{color:inherit}
 .site-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-mark{width:34px;height:34px}
+.brand-mark{width:52px;height:52px}
 .brand-name{font-family:var(--serif);font-size:1.35rem;line-height:1}
 .brand-name small{display:block;font-family:var(--sans);font-size:.6rem;color:var(--muted);letter-spacing:.04em;margin-top:3px}
 nav ul{display:flex;gap:26px;list-style:none;font-size:1rem}
@@ -47,7 +50,7 @@ nav a{text-decoration:none;font-weight:500}
 nav a:hover{color:var(--kaas)}
 .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:1rem;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid transparent;transition:background .2s,color .2s}
 .btn-primary{background:var(--karvi);color:#fff}
-.btn-primary:hover{background:#A82659}
+.btn-primary:hover{background:#9E1015}
 .btn-ghost{border-color:var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:#fff}
 .menu-toggle{display:none}
@@ -59,15 +62,16 @@ nav a:hover{color:var(--kaas)}
 .motto .row{display:grid;grid-template-columns:auto 1fr;column-gap:.35em;align-items:baseline}
 .motto .k{color:var(--muted);font-size:.5em;min-width:3.4em}
 .motto .row:nth-child(1) .v{color:var(--ink)}
-.motto .row:nth-child(2) .v{color:var(--kaas)}
+.motto .row:nth-child(2) .v{color:var(--saffron)}
 .motto .row:nth-child(3) .v{color:var(--karvi)}
-.hero-intro{margin-top:28px;max-width:34em;font-size:1.12rem}
+.tagline{margin-top:22px;font-family:var(--serif);font-size:1.4rem;color:var(--kaas)}
+.hero-intro{margin-top:14px;max-width:34em;font-size:1.12rem}
 .hero-intro .en{display:block;margin-top:6px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .map-fig{position:relative}
 .map-fig figcaption{text-align:center;font-size:.9rem;color:var(--muted);margin-top:8px}
-.map .edge{stroke:var(--kaas);stroke-width:1.6;stroke-opacity:.45;fill:none}
-.map .node circle{fill:var(--paper);stroke:var(--kaas);stroke-width:2.5}
+.map .edge{stroke:var(--kaas);stroke-width:1.6;stroke-opacity:.35;fill:none}
+.map .node circle{fill:var(--paper);stroke:var(--gold);stroke-width:3}
 .map .node.hub circle{fill:var(--karvi);stroke:var(--karvi)}
 .map text{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}
 .map .node.hub text{font-size:18px;fill:var(--karvi)}
@@ -79,9 +83,9 @@ nav a:hover{color:var(--kaas)}
 @keyframes pop{to{opacity:1}}
 
 /* Pledge */
-.pledge{background:var(--ink);color:#fff;padding:72px 0}
+.pledge{background:var(--ink);border-top:4px solid var(--gold);color:#fff;padding:72px 0}
 .pledge blockquote{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.4;max-width:24em}
-.pledge .en{color:#C9C2DC;margin-top:16px;font-size:1rem;max-width:40em}
+.pledge .en{color:#C4CCE0;margin-top:16px;font-size:1rem;max-width:40em}
 
 /* Section base */
 .section{padding:96px 0}
@@ -115,7 +119,7 @@ nav a:hover{color:var(--kaas)}
 /* Talukas */
 .talukas{display:flex;flex-wrap:wrap;gap:12px}
 .taluka{font-family:var(--serif);font-size:1.35rem;padding:10px 22px;border-radius:999px;border:1.5px solid var(--kaas);color:var(--kaas);background:var(--paper)}
-.taluka.away{border-style:dashed;border-color:var(--karvi);color:var(--karvi);font-family:var(--sans);font-size:1.05rem;font-weight:600;display:flex;align-items:center}
+.taluka.away{border-style:dashed;border-color:var(--saffron);color:#B85A00;font-family:var(--sans);font-size:1.05rem;font-weight:600;display:flex;align-items:center}
 
 /* Join steps */
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
@@ -129,35 +133,35 @@ nav a:hover{color:var(--kaas)}
 .initiatives{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
 .init{border-radius:18px;padding:30px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .init.lead{background:var(--kaas);color:#fff;border-color:var(--kaas)}
-.init.lead .en{color:#DCD3F2}
+.init.lead .en{color:#D2DAEE}
 .init h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.3}
 .init p{font-size:1rem}
 .init .tag{font-size:.85rem;font-weight:600;color:var(--sahyadri)}
-.init.lead .tag{color:#FFD3E4}
+.init.lead .tag{color:#FFC978}
 
 /* Join CTA + form */
 .join{background:var(--ink);color:#fff;padding:96px 0}
 .join .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 .join h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.2}
-.join .en{color:#C9C2DC}
+.join .en{color:#C4CCE0}
 .join-copy p{margin-top:16px;max-width:30em}
 .form{background:var(--paper);color:var(--ink);border-radius:20px;padding:32px;display:grid;gap:16px}
 .form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 .form input,.form select{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
-.form input:focus,.form select:focus{outline:none;border-color:var(--kaas);box-shadow:0 0 0 3px rgba(75,46,143,.18)}
+.form input:focus,.form select:focus{outline:none;border-color:var(--kaas);box-shadow:0 0 0 3px rgba(31,60,122,.18)}
 .form .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted)}
 .form .consent input{margin-top:5px}
 .form .btn{justify-content:center}
 .form-note{font-size:.82rem;color:var(--muted)}
 
 /* Footer */
-footer{background:#140E22;color:#C9C2DC;padding:56px 0 32px;font-size:.95rem}
+footer{background:#0A1733;color:#C4CCE0;padding:56px 0 32px;font-size:.95rem}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 footer h4{color:#fff;font-weight:600;margin-bottom:10px}
 footer ul{list-style:none;display:grid;gap:6px}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
-.disclaimer{margin-top:40px;padding-top:20px;border-top:1px solid #2E2546;font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.disclaimer{margin-top:40px;padding-top:20px;border-top:1px solid #23345C;font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 /* Responsive */
 @media (max-width:980px){
@@ -189,7 +193,7 @@ footer a:hover{color:#fff}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="सातारकर कनेक्ट मुख्यपृष्ठ">
-      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#4B2E8F" stroke-width="2"><path d="M17 17 6 9M17 17l11-8M17 17v12"/></g><circle cx="6" cy="9" r="3.5" fill="#fff" stroke="#4B2E8F" stroke-width="2"/><circle cx="28" cy="9" r="3.5" fill="#fff" stroke="#4B2E8F" stroke-width="2"/><circle cx="17" cy="29" r="3.5" fill="#fff" stroke="#4B2E8F" stroke-width="2"/><circle cx="17" cy="17" r="4.5" fill="#C8336F"/></svg>
+      <img class="brand-mark" src="logo-192.png" width="52" height="52" alt="">
       <span class="brand-name">सातारकर कनेक्ट<small>Satarkar Connect</small></span>
     </a>
     <nav aria-label="मुख्य मेनू">
@@ -216,6 +220,7 @@ footer a:hover{color:#fff}
           <span class="row"><span class="k">धर्म –</span> <span class="v">एकता</span></span>
           <span class="row"><span class="k">उद्देश –</span> <span class="v">सातारकरांना जोडणे</span></span>
         </h1>
+        <p class="tagline">साताऱ्याचा अभिमान. एक विचार, एक परिवार.</p>
         <p class="hero-intro">सातारा जिल्ह्यातील आणि जगभर पसरलेल्या सातारकरांचा एक विश्वासू परिवार. एकता, विश्वास आणि सकारात्मक नेटवर्किंगसाठी.
           <span class="en">A trusted community that connects people from Satara, wherever they live today.</span></p>
         <div class="hero-actions">
@@ -375,6 +380,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="foot-grid">
       <div>
+        <img src="logo-192.png" width="88" height="88" alt="सातारकर कनेक्ट लोगो" style="margin-bottom:14px">
         <h4>सातारकर कनेक्ट</h4>
         <p>जात – माणुसकी | धर्म – एकता | उद्देश – सातारकरांना जोडणे</p>
       </div>
