@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सातारकर कनेक्ट | Satarkar Connect</title>
+<meta name="description" content="सातारकर कनेक्ट: जात – माणुसकी, धर्म – एकता, उद्देश – सातारकरांना जोडणे. Satarkar Connect is a community network that connects people from Satara district.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Design tokens. These map 1:1 to Elementor Global Colors / Global Fonts. */
+:root{
+  --ink:#1D1530;        /* Deccan night: headings, body */
+  --kaas:#4B2E8F;       /* Kaas plateau violet: primary */
+  --karvi:#C8336F;      /* Karvi bloom pink: action */
+  --sahyadri:#2E6A4E;   /* Sahyadri green: trust, success */
+  --mist:#F3F1F8;       /* plateau mist: section background */
+  --paper:#FFFFFF;
+  --line:#DAD4E8;
+  --muted:#5E5674;
+  --serif:"Tiro Devanagari Marathi", Georgia, serif;
+  --sans:"Anek Devanagari", system-ui, sans-serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:18px;line-height:1.65}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--karvi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.en{font-family:var(--sans);color:var(--muted);font-size:.86em;font-weight:400;line-height:1.5}
+.ph{background:#FFF4C2;color:#6B5200;border:1px dashed #C9A400;border-radius:4px;padding:0 6px;font-size:.82em}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:34px;height:34px}
+.brand-name{font-family:var(--serif);font-size:1.35rem;line-height:1}
+.brand-name small{display:block;font-family:var(--sans);font-size:.6rem;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+nav ul{display:flex;gap:26px;list-style:none;font-size:1rem}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--kaas)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:1rem;text-decoration:none;padding:12px 22px;border-radius:999px;border:2px solid transparent;transition:background .2s,color .2s}
+.btn-primary{background:var(--karvi);color:#fff}
+.btn-primary:hover{background:#A82659}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.menu-toggle{display:none}
+
+/* Hero */
+.hero{padding:72px 0 88px;background:linear-gradient(180deg,var(--mist),var(--paper))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.motto{font-weight:400;font-family:var(--serif);font-size:clamp(2.3rem,5.2vw,4.4rem);line-height:1.18}
+.motto .row{display:grid;grid-template-columns:auto 1fr;column-gap:.35em;align-items:baseline}
+.motto .k{color:var(--muted);font-size:.5em;min-width:3.4em}
+.motto .row:nth-child(1) .v{color:var(--ink)}
+.motto .row:nth-child(2) .v{color:var(--kaas)}
+.motto .row:nth-child(3) .v{color:var(--karvi)}
+.hero-intro{margin-top:28px;max-width:34em;font-size:1.12rem}
+.hero-intro .en{display:block;margin-top:6px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.map-fig{position:relative}
+.map-fig figcaption{text-align:center;font-size:.9rem;color:var(--muted);margin-top:8px}
+.map .edge{stroke:var(--kaas);stroke-width:1.6;stroke-opacity:.45;fill:none}
+.map .node circle{fill:var(--paper);stroke:var(--kaas);stroke-width:2.5}
+.map .node.hub circle{fill:var(--karvi);stroke:var(--karvi)}
+.map text{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}
+.map .node.hub text{font-size:18px;fill:var(--karvi)}
+@media (prefers-reduced-motion:no-preference){
+  .map .edge{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s cubic-bezier(.6,.1,.3,1) forwards;animation-delay:var(--d)}
+  .map .node{opacity:0;animation:pop .5s ease-out forwards;animation-delay:var(--d)}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+
+/* Pledge */
+.pledge{background:var(--ink);color:#fff;padding:72px 0}
+.pledge blockquote{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.4;max-width:24em}
+.pledge .en{color:#C9C2DC;margin-top:16px;font-size:1rem;max-width:40em}
+
+/* Section base */
+.section{padding:96px 0}
+.section-alt{background:var(--mist)}
+.section-head{max-width:40em;margin-bottom:48px}
+.section-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.2}
+.section-head p{margin-top:12px;color:var(--muted)}
+
+/* Values */
+.values{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+.value{padding:28px 24px 8px 0}
+.value + .value{padding-left:24px;border-left:1px solid var(--line)}
+.value h3{font-family:var(--serif);font-weight:400;font-size:1.7rem;color:var(--kaas)}
+.value h3 .en{display:block;font-size:.95rem;margin-top:2px}
+.value p{margin-top:12px;font-size:1rem}
+
+/* Charter */
+.charter{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.rule-list{list-style:none}
+.rule-list li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rule-list li:first-child{padding-top:0}
+.rule-list svg{width:24px;height:24px;margin-top:4px}
+.rule-list strong{display:block;font-weight:600}
+.rule-list span{font-size:.98rem;color:var(--muted)}
+.charter h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin-bottom:18px}
+.dont svg{color:var(--karvi)}
+.do svg{color:var(--sahyadri)}
+.charter-foot{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.charter-foot p{max-width:42em;font-size:.98rem}
+
+/* Talukas */
+.talukas{display:flex;flex-wrap:wrap;gap:12px}
+.taluka{font-family:var(--serif);font-size:1.35rem;padding:10px 22px;border-radius:999px;border:1.5px solid var(--kaas);color:var(--kaas);background:var(--paper)}
+.taluka.away{border-style:dashed;border-color:var(--karvi);color:var(--karvi);font-family:var(--sans);font-size:1.05rem;font-weight:600;display:flex;align-items:center}
+
+/* Join steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-top:64px}
+.steps li::before{content:counter(s,devanagari);position:absolute;top:0;left:0;font-family:var(--serif);font-size:2.8rem;line-height:1;color:var(--karvi)}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:22px;left:56px;right:-28px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px)}
+.steps h3{font-size:1.25rem;font-weight:600}
+.steps p{margin-top:6px;font-size:1rem;color:var(--muted)}
+
+/* Initiatives */
+.initiatives{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.init{border-radius:18px;padding:30px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.init.lead{background:var(--kaas);color:#fff;border-color:var(--kaas)}
+.init.lead .en{color:#DCD3F2}
+.init h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.3}
+.init p{font-size:1rem}
+.init .tag{font-size:.85rem;font-weight:600;color:var(--sahyadri)}
+.init.lead .tag{color:#FFD3E4}
+
+/* Join CTA + form */
+.join{background:var(--ink);color:#fff;padding:96px 0}
+.join .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.join h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3rem);line-height:1.2}
+.join .en{color:#C9C2DC}
+.join-copy p{margin-top:16px;max-width:30em}
+.form{background:var(--paper);color:var(--ink);border-radius:20px;padding:32px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+.form input,.form select{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.form input:focus,.form select:focus{outline:none;border-color:var(--kaas);box-shadow:0 0 0 3px rgba(75,46,143,.18)}
+.form .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;color:var(--muted)}
+.form .consent input{margin-top:5px}
+.form .btn{justify-content:center}
+.form-note{font-size:.82rem;color:var(--muted)}
+
+/* Footer */
+footer{background:#140E22;color:#C9C2DC;padding:56px 0 32px;font-size:.95rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h4{color:#fff;font-weight:600;margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.disclaimer{margin-top:40px;padding-top:20px;border-top:1px solid #2E2546;font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* Responsive */
+@media (max-width:980px){
+  nav ul{display:none}
+  .menu-toggle{display:inline-flex;background:none;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font:inherit;font-weight:600}
+  .hero .wrap,.charter,.join .wrap,.foot-grid{grid-template-columns:1fr}
+  .map-fig{max-width:440px;margin:0 auto}
+  .values{grid-template-columns:1fr 1fr}
+  .value:nth-child(3){padding-left:0;border-left:0}
+  .initiatives{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps li:not(:last-child)::after{display:none}
+}
+@media (max-width:560px){
+  .map text{font-size:22px}
+  .map .node.hub text{font-size:26px}
+  body{font-size:17px}
+  .site-header .btn-primary{display:none}
+  .hero{padding:44px 0 64px}
+  .section{padding:72px 0}
+  .values{grid-template-columns:1fr}
+  .value,.value + .value{padding-left:0;border-left:0;border-bottom:1px solid var(--line);padding-bottom:20px}
+  .form{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="सातारकर कनेक्ट मुख्यपृष्ठ">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="#4B2E8F" stroke-width="2"><path d="M17 17 6 9M17 17l11-8M17 17v12"/></g><circle cx="6" cy="9" r="3.5" fill="#fff" stroke="#4B2E8F" stroke-width="2"/><circle cx="28" cy="9" r="3.5" fill="#fff" stroke="#4B2E8F" stroke-width="2"/><circle cx="17" cy="29" r="3.5" fill="#fff" stroke="#4B2E8F" stroke-width="2"/><circle cx="17" cy="17" r="4.5" fill="#C8336F"/></svg>
+      <span class="brand-name">सातारकर कनेक्ट<small>Satarkar Connect</small></span>
+    </a>
+    <nav aria-label="मुख्य मेनू">
+      <ul>
+        <li><a href="#about">आमच्याविषयी</a></li>
+        <li><a href="#rules">नियमावली</a></li>
+        <li><a href="#talukas">तालुके</a></li>
+        <li><a href="#initiatives">उपक्रम</a></li>
+        <li><a href="#join">संपर्क</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#join">सामील व्हा</a>
+    <button class="menu-toggle" type="button" aria-label="मेनू उघडा">मेनू</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: the motto is the hero. The map draws Satara's 11 talukas connecting to one another. -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="motto">
+          <span class="row"><span class="k">जात –</span> <span class="v">माणुसकी</span></span>
+          <span class="row"><span class="k">धर्म –</span> <span class="v">एकता</span></span>
+          <span class="row"><span class="k">उद्देश –</span> <span class="v">सातारकरांना जोडणे</span></span>
+        </h1>
+        <p class="hero-intro">सातारा जिल्ह्यातील आणि जगभर पसरलेल्या सातारकरांचा एक विश्वासू परिवार. एकता, विश्वास आणि सकारात्मक नेटवर्किंगसाठी.
+          <span class="en">A trusted community that connects people from Satara, wherever they live today.</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">परिवारात सामील व्हा</a>
+          <a class="btn btn-ghost" href="#rules">नियमावली वाचा</a>
+        </div>
+      </div>
+
+      <figure class="map-fig">
+        <svg class="map" viewBox="20 30 500 500" role="img" aria-labelledby="map-title">
+          <title id="map-title">सातारा जिल्ह्यातील ११ तालुके एकमेकांशी जोडलेले</title>
+          <!-- spokes to Satara and a ring between neighbouring talukas. Positions follow real geography, simplified. -->
+          <g id="edges"></g>
+          <g id="nodes"></g>
+        </svg>
+        <figcaption>११ तालुके, एक परिवार · 11 talukas, one family</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pledge" aria-label="आमचे वचन">
+    <div class="wrap">
+      <blockquote>“आपण फक्त WhatsApp ग्रुप नाही, तर सातारकरांचा एक विश्वासू परिवार उभारत आहोत.”</blockquote>
+      <p class="en">We are not just a WhatsApp group. We are building a trusted family of Satarkars, with discipline, respect and cooperation.</p>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>आमची मूल्ये</h2>
+        <p>Our values. Every conversation in the group stands on these four.</p>
+      </div>
+      <div class="values">
+        <div class="value"><h3>एकता<span class="en">Unity</span></h3><p>जात, धर्म, राजकारण बाजूला ठेवून फक्त सातारकर म्हणून एकत्र येणे.</p></div>
+        <div class="value"><h3>विश्वास<span class="en">Trust</span></h3><p>प्रमाणित माहिती, सुरक्षित वातावरण आणि प्रत्येक सदस्याची गोपनीयता.</p></div>
+        <div class="value"><h3>नेटवर्किंग<span class="en">Positive networking</span></h3><p>एकमेकांना मदत, मार्गदर्शन आणि संधी, योग्य वेळी आणि योग्य माध्यमातून.</p></div>
+        <div class="value"><h3>आदर<span class="en">Respect</span></h3><p>सभ्य भाषा, प्रत्येक मताचा सन्मान आणि सकारात्मक संवाद.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="rules">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>हा परिवार कसा चालतो</h2>
+        <p>How the group works: a short version of our official rules. These keep the group useful and safe for everyone.</p>
+      </div>
+      <div class="charter">
+        <div class="dont">
+          <h3>आपण हे टाळतो</h3>
+          <ul class="rule-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><strong>राजकारण, धर्म, जातीयवाद</strong><span>कोणतीही वादग्रस्त चर्चा पूर्णपणे निषिद्ध.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><strong>फॉरवर्ड आणि स्पॅम</strong><span>Good Morning/Night, जोक्स, मीम्स, स्टेटस किंवा असंबंधित पोस्ट नाहीत.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><strong>फेक न्यूज आणि संशयास्पद लिंक</strong><span>अप्रमाणित माहिती शेअर करू नये.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><strong>परवानगीशिवाय संपर्क</strong><span>Personal Message, Call किंवा Business Promotion परवानगीशिवाय नाही.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><strong>जाहिराती आणि इतर ग्रुपचे प्रमोशन</strong><span>सध्या बंद. यासाठी स्वतंत्र नियमावली जाहीर केली जाईल.</span></div></li>
+          </ul>
+        </div>
+        <div class="do">
+          <h3>आपण हे जपतो</h3>
+          <ul class="rule-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><div><strong>प्रत्येक सदस्याचा आदर</strong><span>सभ्य भाषा आणि सकारात्मक वातावरण.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><div><strong>सूचना आणि संकल्पनांचे स्वागत</strong><span>योग्य वेळी आणि योग्य माध्यमातून मांडाव्यात.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><div><strong>शिस्त आणि सुरक्षितता</strong><span>नियमभंग झाल्यास प्रशासन योग्य ती कारवाई करेल. प्रशासनाचा निर्णय अंतिम.</span></div></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><div><strong>आर्थिक व्यवहार स्वतःच्या जबाबदारीवर</strong><span>सदस्यांमधील पैशांच्या व्यवहारांसाठी प्रशासन जबाबदार नाही.</span></div></li>
+          </ul>
+        </div>
+      </div>
+      <div class="charter-foot">
+        <p>सामील होण्यापूर्वी संपूर्ण अधिकृत नियमावली नक्की वाचा. <span class="en">Please read the full official rules before you join.</span></p>
+        <a class="btn btn-ghost" href="#rules">संपूर्ण नियमावली</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="talukas">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>प्रत्येक तालुका, एक परिवार</h2>
+        <p>Every taluka of Satara district, and every Satarkar living in Pune, Mumbai or abroad, is welcome.</p>
+      </div>
+      <div class="talukas">
+        <span class="taluka">सातारा</span><span class="taluka">कराड</span><span class="taluka">वाई</span><span class="taluka">महाबळेश्वर</span><span class="taluka">जावळी</span><span class="taluka">कोरेगाव</span><span class="taluka">खंडाळा</span><span class="taluka">फलटण</span><span class="taluka">माण</span><span class="taluka">खटाव</span><span class="taluka">पाटण</span>
+        <span class="taluka away">+ पुणे, मुंबई आणि परदेशातील सातारकर</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>सामील कसे व्हायचे</h2>
+        <p>How to join. Three steps, checked by the admin team so the group stays genuine.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>फॉर्म भरा</h3><p>नाव, तालुका आणि WhatsApp नंबर द्या. <span class="en">Fill in the short form.</span></p></li>
+        <li><h3>प्रशासन पडताळणी करेल</h3><p>तुमची माहिती तपासून प्रशासन तुम्हाला संपर्क करेल. <span class="en">The admin team verifies your details.</span></p></li>
+        <li><h3>परिवारात स्वागत</h3><p>नियमावली स्वीकारल्यानंतर तुम्हाला ग्रुपमध्ये जोडले जाईल. <span class="en">You're added after accepting the rules.</span></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="initiatives">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>उपक्रम</h2>
+        <p>Initiatives. <span class="ph">Placeholder: replace with real events once the team confirms them.</span></p>
+      </div>
+      <div class="initiatives">
+        <article class="init lead">
+          <span class="tag">लवकरच · Coming soon</span>
+          <h3>सातारकर स्नेहमेळावा</h3>
+          <p>सदस्यांना प्रत्यक्ष भेटण्याची संधी. <span class="en">A meet-up for members.</span></p>
+          <p><span class="ph">तारीख व ठिकाण: TBD</span></p>
+        </article>
+        <article class="init">
+          <span class="tag">मार्गदर्शन</span>
+          <h3>करिअर आणि शिक्षण मार्गदर्शन</h3>
+          <p>अनुभवी सातारकरांकडून विद्यार्थ्यांना मार्गदर्शन. <span class="ph">प्रस्तावित</span></p>
+        </article>
+        <article class="init">
+          <span class="tag">मदत</span>
+          <h3>गरजूंसाठी मदतीचा हात</h3>
+          <p>आपत्ती किंवा अडचणीच्या वेळी सदस्यांचा पुढाकार. <span class="ph">प्रस्तावित</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join">
+    <div class="wrap">
+      <div class="join-copy">
+        <h2>चला, सातारकरांना जोडूया.</h2>
+        <p>शिस्त, आदर आणि सहकार्याने हा प्रवास यशस्वी करूया. <span class="en">Join with discipline, respect and cooperation.</span></p>
+        <p class="en">संपर्क: <span class="ph">ईमेल / WhatsApp नंबर येथे</span></p>
+      </div>
+      <form class="form" action="#" onsubmit="return false" aria-label="सदस्यत्व फॉर्म">
+        <label>पूर्ण नाव<input type="text" name="name" autocomplete="name" required></label>
+        <label>WhatsApp नंबर<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
+        <label>मूळ तालुका
+          <select name="taluka" required>
+            <option value="">निवडा</option>
+            <option>सातारा</option><option>कराड</option><option>वाई</option><option>महाबळेश्वर</option><option>जावळी</option><option>कोरेगाव</option><option>खंडाळा</option><option>फलटण</option><option>माण</option><option>खटाव</option><option>पाटण</option>
+          </select>
+        </label>
+        <label>सध्याचे शहर<input type="text" name="city" autocomplete="address-level2"></label>
+        <label class="consent"><input type="checkbox" required> मी सातारकर कनेक्टची नियमावली वाचली आहे आणि ती पाळण्यास तयार आहे.</label>
+        <button class="btn btn-primary" type="submit">सामील होण्याची विनंती पाठवा</button>
+        <p class="form-note">तुमची माहिती फक्त पडताळणीसाठी वापरली जाईल. In WordPress this becomes a WPForms form.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>सातारकर कनेक्ट</h4>
+        <p>जात – माणुसकी | धर्म – एकता | उद्देश – सातारकरांना जोडणे</p>
+      </div>
+      <div>
+        <h4>पाने</h4>
+        <ul><li><a href="#about">आमच्याविषयी</a></li><li><a href="#rules">नियमावली</a></li><li><a href="#initiatives">उपक्रम</a></li><li><a href="#join">सामील व्हा</a></li></ul>
+      </div>
+      <div>
+        <h4>संपर्क</h4>
+        <ul><li><span class="ph">ईमेल</span></li><li><span class="ph">WhatsApp</span></li><li><span class="ph">पत्ता (असल्यास)</span></li></ul>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span>सदस्यांमधील कोणत्याही आर्थिक व्यवहारासाठी प्रशासन जबाबदार राहणार नाही.</span>
+      <span>© 2026 सातारकर कनेक्ट</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Build the taluka network. Coordinates come from approximate taluka HQ lat/long.
+(function(){
+  const T = {
+    satara:[224,275,'सातारा'], mahabaleshwar:[68,141,'महाबळेश्वर'], wai:[173,124,'वाई'],
+    khandala:[252,62,'खंडाळा'], phaltan:[422,102,'फलटण'], koregaon:[298,264,'कोरेगाव'],
+    jaoli:[146,208,'जावळी'], man:[472,264,'माण'], khatav:[431,326,'खटाव'],
+    karad:[307,494,'कराड'], patan:[178,449,'पाटण']
+  };
+  const ring = ['mahabaleshwar','wai','khandala','phaltan','man','khatav','karad','patan','jaoli','mahabaleshwar'];
+  const extra = [['wai','jaoli'],['koregaon','khatav'],['koregaon','khandala'],['koregaon','karad']];
+  const ns='http://www.w3.org/2000/svg', E=document.getElementById('edges'), N=document.getElementById('nodes');
+  const edges=[];
+  Object.keys(T).forEach(k=>{ if(k!=='satara') edges.push(['satara',k]); });
+  for(let i=0;i<ring.length-1;i++) edges.push([ring[i],ring[i+1]]);
+  edges.push(...extra);
+  edges.forEach(([a,b],i)=>{
+    const [x1,y1]=T[a],[x2,y2]=T[b], l=document.createElementNS(ns,'line');
+    l.setAttribute('class','edge');
+    l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);
+    l.style.setProperty('--len',Math.hypot(x2-x1,y2-y1).toFixed(1));
+    l.style.setProperty('--d',(0.4+i*0.06)+'s');
+    E.appendChild(l);
+  });
+  Object.entries(T).forEach(([k,[x,y,name]],i)=>{
+    const g=document.createElementNS(ns,'g'), c=document.createElementNS(ns,'circle'), t=document.createElementNS(ns,'text');
+    g.setAttribute('class','node'+(k==='satara'?' hub':''));
+    g.style.setProperty('--d',(k==='satara'?0.1:0.3+i*0.07)+'s');
+    c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',k==='satara'?11:7);
+    const left = x>400 || k==='satara', below = (k==='karad'||k==='patan'||k==='mahabaleshwar');
+    t.setAttribute('x', left? x-14 : x+14);
+    t.setAttribute('y', below? y+28 : (k==='satara'? y+30 : y-12));
+    t.setAttribute('text-anchor', left?'end':'start');
+    if(below) t.setAttribute('text-anchor','middle'), t.setAttribute('x',x);
+    t.textContent=name;
+    g.append(c,t); N.appendChild(g);
+  });
+})();
+</script>
+</body>
+</html>
