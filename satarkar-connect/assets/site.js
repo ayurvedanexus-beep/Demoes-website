@@ -124,6 +124,20 @@
   if (pick) pick.checked = true;
 }
 
+// Explore Satara: filter places by theme.
+{
+  const chips = document.querySelectorAll('.ex-chip');
+  const items = document.querySelectorAll('#explore [data-themes]');
+  const empty = document.querySelector('.ex-empty');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const t = chip.dataset.theme;
+    chips.forEach(c => c.setAttribute('aria-pressed', c === chip));
+    let shown = 0;
+    items.forEach(it => { const on = t === 'all' || it.dataset.themes.split(' ').includes(t); it.hidden = !on; if (on) { shown++; it.classList.add('in'); } });
+    if (empty) empty.hidden = shown > 0;
+  }));
+}
+
 // Motion: scroll reveals, count-up numbers, header shadow. Skipped when the visitor prefers reduced motion.
 {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -134,8 +148,8 @@
   }
   if (!reduce && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
-    const groups = ['.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
-    const singles = ['.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
+    const groups = ['.ex-grid', '.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
+    const singles = ['.ex-feature', '.ex-chips', '.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
     const els = [];
     groups.forEach(g => document.querySelectorAll(g).forEach(box => [...box.children].forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 6)); els.push(c); })));
     singles.forEach(sel => document.querySelectorAll(sel).forEach(e => { if (!els.includes(e)) els.push(e); }));

@@ -6,6 +6,9 @@ footer map to Elementor Theme Builder templates.
 """
 import random
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from explore import explore
 
 OUT = Path(__file__).resolve().parent.parent
 
@@ -317,6 +320,8 @@ def home():
       <div class="pride">{pride_html}</div>
     </div>
   </section>
+
+  {explore()}
 
   <section class="section section-alt" id="rules">
     <div class="wrap">
