@@ -60,6 +60,11 @@ css += '''
 .sc .elementor-widget-container{margin:0;padding:0}
 .sc-header{position:sticky;top:0;z-index:50}
 body.admin-bar .sc-header{top:32px}
+@media (max-width:782px){body.admin-bar .sc-header{top:46px}}
+@media (max-width:600px){body.admin-bar .sc-header{top:0}}
+/* Theme scroll-to-top button in brand colours */
+#ast-scroll-top{background:var(--red);color:#fff;border-radius:50%;width:44px;height:44px;line-height:44px}
+#ast-scroll-top:hover{background:var(--ink)}
 '''
 data['css'] = css
 data['js'] = (SRC / 'assets/site.js').read_text()

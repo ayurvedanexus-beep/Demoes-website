@@ -123,3 +123,44 @@
   const pick = document.querySelector('input[name=path][value="' + location.hash.slice(1) + '"]');
   if (pick) pick.checked = true;
 }
+
+// Motion: scroll reveals, count-up numbers, header shadow. Skipped when the visitor prefers reduced motion.
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    onScroll(); window.addEventListener('scroll', onScroll, {passive: true});
+  }
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('anim');
+    const groups = ['.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
+    const singles = ['.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
+    const els = [];
+    groups.forEach(g => document.querySelectorAll(g).forEach(box => [...box.children].forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 6)); els.push(c); })));
+    singles.forEach(sel => document.querySelectorAll(sel).forEach(e => { if (!els.includes(e)) els.push(e); }));
+    els.forEach(e => e.classList.add('rv'));
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in'); io.unobserve(en.target);
+    }), {rootMargin: '0px 0px -8% 0px', threshold: 0.12});
+    els.forEach(e => io.observe(e));
+
+    // Count up the district numbers (Devanagari digits), keeping any suffix such as "लाख+".
+    const D = '०१२३४५६७८९', toDev = n => String(n).replace(/\d/g, d => D[d]);
+    const fmt = (n, comma) => comma ? toDev(n.toLocaleString('en-IN')) : toDev(n);
+    document.querySelectorAll('.num strong').forEach(el => {
+      const txt = el.textContent, m = txt.match(/^([०-९,]+)(.*)$/);
+      if (!m) return;
+      const target = parseInt(m[1].replace(/,/g, '').replace(/[०-९]/g, d => D.indexOf(d)), 10), comma = m[1].includes(',');
+      const cio = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return; cio.disconnect();
+        const t0 = performance.now(), dur = 1400;
+        const step = now => { const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * e), comma) + m[2]; if (p < 1) requestAnimationFrame(step); else el.textContent = txt; };
+        requestAnimationFrame(step);
+      }, {threshold: 0.6});
+      cio.observe(el);
+    });
+  }
+}
