@@ -148,8 +148,8 @@
   }
   if (!reduce && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
-    const groups = ['.ex-grid', '.dp-grid', '.dp-chips', '.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
-    const singles = ['.ex-feature', '.dp-feature', '.dp-figure', '.dp-aside > *', '.ex-chips', '.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
+    const groups = ['.ex-grid', '.dp-grid', '.dp-sectors', '.dp-chips', '.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
+    const singles = ['.ex-feature', '.dp-feature', '.dp-car', '.dp-aside > *', '.ex-chips', '.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
     const els = [];
     groups.forEach(g => document.querySelectorAll(g).forEach(box => [...box.children].forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 6)); els.push(c); })));
     singles.forEach(sel => document.querySelectorAll(sel).forEach(e => { if (!els.includes(e)) els.push(e); }));
@@ -178,3 +178,27 @@
     });
   }
 }
+
+// Photo carousels on taluka posts: arrows, dots, keyboard; native swipe via scroll-snap.
+document.querySelectorAll('[data-car]').forEach(car => {
+  const track = car.querySelector('.dp-track');
+  const slides = [...track.children];
+  const prev = car.querySelector('.dp-prev'), next = car.querySelector('.dp-next');
+  const dots = car.querySelector('.dp-dots');
+  if (slides.length < 2) { prev.hidden = next.hidden = true; return; }
+  slides.forEach(() => dots.appendChild(document.createElement('span')));
+  let cur = 0;
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  const update = () => {
+    cur = Math.round(track.scrollLeft / track.clientWidth);
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+    prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
+    slides.forEach((s, i) => s.setAttribute('aria-hidden', i === cur ? 'false' : 'true'));
+  };
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+  addEventListener('resize', update);
+  update();
+});
