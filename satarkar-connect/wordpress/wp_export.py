@@ -2,12 +2,13 @@ import json, re, sys
 from pathlib import Path
 SRC = Path(__file__).resolve().parent.parent
 IDS = {'index':11,'about':12,'rules':13,'initiatives':14,'join':15,'contact':16}
+LINK_IDS = dict(IDS, darshan=144)  # 144 = district & taluka hub (REST page, not Elementor)
 LOGO192 = 'https://trusty-aquamarine-turkey-51.hostingersite.com/wp-content/uploads/2026/12/satarkar-connect-logo-192.png'
 
 def fix(h):
     def rep(m):
         name, frag = m.group(1), m.group(2) or ''
-        return f'href="/?page_id={IDS[name]}{frag}"'
+        return f'href="/?page_id={LINK_IDS[name]}{frag}"'
     h = re.sub(r'href="(\w+)\.html(#[\w-]+)?"', rep, h)
     h = h.replace('src="assets/logo-192.png"', f'src="{LOGO192}"')
     assert 'assets/' not in h, h[:200]
@@ -68,5 +69,21 @@ body.admin-bar .sc-header{top:32px}
 '''
 data['css'] = css
 data['js'] = (SRC / 'assets/site.js').read_text()
+# District & taluka guide: hub page + one post per place, stored as raw HTML (Elementor Canvas template)
+sys.path.insert(0, str(SRC / 'src'))
+import darshan as dz
+from build import POST_IDS
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Marathi&display=swap">'
+links = {k: f'/?p={v}' for k, v in POST_IDS.items()}
+hub_link = f'/?page_id={LINK_IDS["darshan"]}'
+dh = (SRC / 'darshan.html').read_text()
+dheader = fix(dh[dh.index('<a class="skip"'):dh.index('<main')])
+def wrap(body):
+    return ('<!-- wp:html -->\n' + FONTS + f'<div class="sc sc-header">{dheader}</div><main id="main" class="sc">{body}</main>'
+            f'<div class="sc sc-footer">{data["footer"]}<script>{data["js"]}</script></div>\n<!-- /wp:html -->')
+data['darshan'] = {'hub': {'id': LINK_IDS['darshan'], 'title': 'जिल्हा व तालुके', 'html': wrap(dz.hub_body(links))},
+                   'posts': {POST_IDS[p['key']]: {'title': p['name'] if p['key'] == 'district' else f"{p['name']} तालुका",
+                                                  'excerpt': p['teaser'], 'html': wrap(dz.post_body(p, links, hub_link))}
+                             for p in dz.PLACES}}
 out = Path(sys.argv[1]); out.write_text(json.dumps(data, ensure_ascii=False))
 print({k: len(v) for k, v in data['pages'].items()}, len(css))

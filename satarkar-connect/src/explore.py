@@ -90,6 +90,7 @@ def explore():
       {feat}
       <div class="ex-grid">{cards}</div>
       <p class="ex-empty" hidden>या विषयात अजून ठिकाणे नाहीत.</p>
+      <p class="ex-all"><a class="btn btn-primary" href="darshan.html">जिल्हा व ११ तालुके सविस्तर पाहा</a></p>
       <p class="note">फोटो: Wikimedia Commons, CC BY-SA 4.0 ({credits}). माहिती: Wikipedia, Incredible India. भेट देण्यापूर्वी वेळा आणि परवानग्या तपासा.</p>
     </div>
   </section>"""

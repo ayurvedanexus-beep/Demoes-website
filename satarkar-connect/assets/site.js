@@ -148,8 +148,8 @@
   }
   if (!reduce && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('anim');
-    const groups = ['.ex-grid', '.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
-    const singles = ['.ex-feature', '.ex-chips', '.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
+    const groups = ['.ex-grid', '.dp-grid', '.dp-chips', '.paths', '.values', '.pride', '.initiatives', '.numbers', '.steps', '.team', '.timeline', '.rule-list', '.tk-chips'];
+    const singles = ['.ex-feature', '.dp-feature', '.dp-figure', '.dp-aside > *', '.ex-chips', '.section .head', '.pledge blockquote', '.pledge .en', '.explorer .map', '.tk-panel', '.callout', '.charter > *', '.split > *', '.cta .wrap > *', '.form', '.prose > *', '.rules-full > *'];
     const els = [];
     groups.forEach(g => document.querySelectorAll(g).forEach(box => [...box.children].forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 6)); els.push(c); })));
     singles.forEach(sel => document.querySelectorAll(sel).forEach(e => { if (!els.includes(e)) els.push(e); }));

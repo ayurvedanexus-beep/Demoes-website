@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from explore import explore
+import darshan as dz
 
 OUT = Path(__file__).resolve().parent.parent
 
@@ -16,6 +17,7 @@ NAV = [
     ("about.html", "आमच्याविषयी"),
     ("rules.html", "नियमावली"),
     ("initiatives.html", "उपक्रम"),
+    ("darshan.html", "तालुके"),
     ("contact.html", "संपर्क"),
 ]
 
@@ -72,7 +74,7 @@ FOOTER = """<footer>
         <h4>सातारकर कनेक्ट</h4>
         <p>जात – माणुसकी | धर्म – एकता | उद्देश – सातारकरांना जोडणे</p>
       </div>
-      <div><h4>परिवार</h4><ul><li><a href="about.html">आमच्याविषयी</a></li><li><a href="rules.html">नियमावली</a></li><li><a href="initiatives.html">उपक्रम</a></li></ul></div>
+      <div><h4>परिवार</h4><ul><li><a href="about.html">आमच्याविषयी</a></li><li><a href="rules.html">नियमावली</a></li><li><a href="initiatives.html">उपक्रम</a></li><li><a href="darshan.html">जिल्हा व तालुके</a></li></ul></div>
       <div><h4>सहभाग</h4><ul><li><a href="join.html">सामील व्हा</a></li><li><a href="join.html#help">मदत करा</a></li><li><a href="contact.html">संपर्क</a></li></ul></div>
       <div><h4>संपर्क</h4><ul><li><span class="ph">ईमेल</span></li><li><span class="ph">WhatsApp</span></li><li><span class="ph">पत्ता (असल्यास)</span></li></ul></div>
     </div>
@@ -571,6 +573,23 @@ def contact():
 """ + FOOTER
 
 
+SITE = "https://trusty-aquamarine-turkey-51.hostingersite.com"
+POST_IDS = {"district": 145, "satara": 146, "karad": 147, "wai": 148, "mahabaleshwar": 149, "phaltan": 150,
+            "man": 151, "khatav": 152, "koregaon": 153, "patan": 154, "jaoli": 155, "khandala": 156}
+
+
+def darshan_links():
+    return {k: f"{SITE}/?p={v}" for k, v in POST_IDS.items()}
+
+
+def darshan():
+    body = dz.hub_body(darshan_links()).replace('href="/"', 'href="index.html"')
+    return head("जिल्हा व तालुके | सातारकर कनेक्ट", "सातारा जिल्हा आणि ११ तालुक्यांची ओळख: इतिहास, निसर्ग, किल्ले आणि पाहण्यासारखी ठिकाणे.") + header("darshan.html") + f"""<main id="main">
+{body}
+</main>
+""" + FOOTER
+
+
 PAGES = {
     "index.html": home,
     "about.html": about,
@@ -578,6 +597,7 @@ PAGES = {
     "initiatives.html": initiatives,
     "join.html": join,
     "contact.html": contact,
+    "darshan.html": darshan,
 }
 
 if __name__ == "__main__":
